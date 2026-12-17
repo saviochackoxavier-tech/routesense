@@ -1,0 +1,36 @@
+trip_id,raw_row_number,issue_category,action_taken,eligible_for_eta_eval,reason
+RS-0010,117,exact_duplicate,removed_from_clean,not_applicable,Exact copy of raw row 10; kept the first occurrence and removed this duplicate row.
+RS-0045,118,exact_duplicate,removed_from_clean,not_applicable,Exact copy of raw row 45; kept the first occurrence and removed this duplicate row.
+RS-0078,119,exact_duplicate,removed_from_clean,not_applicable,Exact copy of raw row 78; kept the first occurrence and removed this duplicate row.
+RS-0109,120,exact_duplicate,removed_from_clean,not_applicable,Exact copy of raw row 109; kept the first occurrence and removed this duplicate row.
+RS-0004,4,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0007,7,conflicting_revised_eta_message,kept_in_clean_eligible,True,Revised ETA message contains more than one ETA value; it is post-pickup and excluded from ETA math. Trip is kept for customer-trust reporting.
+RS-0012,12,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0014,14,extreme_outlier,kept_in_clean_eligible,True,Genuine extreme delay with excess over 25 minutes; keep the row and report it separately from normal ETA error.
+RS-0019,19,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0021,21,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0023,23,missing_pickup_timestamp,kept_in_clean_ineligible,False,Pickup timestamp is blank; do not invent a time. Exclude from ETA error math.
+RS-0026,26,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0029,29,conflicting_revised_eta_message,kept_in_clean_eligible,True,Revised ETA message contains more than one ETA value; it is post-pickup and excluded from ETA math. Trip is kept for customer-trust reporting.
+RS-0031,31,impossible_duration,kept_in_clean_ineligible,False,Actual arrival is earlier than pickup; invalid duration. Exclude from ETA error math.
+RS-0035,35,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0038,38,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0041,41,extreme_outlier,kept_in_clean_eligible,True,Genuine extreme delay with excess over 25 minutes; keep the row and report it separately from normal ETA error.
+RS-0047,47,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0050,50,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0052,52,conflicting_revised_eta_message,kept_in_clean_eligible,True,Revised ETA message contains more than one ETA value; it is post-pickup and excluded from ETA math. Trip is kept for customer-trust reporting.
+RS-0056,56,missing_actual_timestamp,kept_in_clean_ineligible,False,Actual arrival is blank on a completed trip; do not invent a time. Exclude from ETA error math.
+RS-0061,61,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0064,64,impossible_duration,kept_in_clean_ineligible,False,Actual arrival is earlier than pickup; invalid duration. Exclude from ETA error math.
+RS-0067,67,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0072,72,extreme_outlier,kept_in_clean_eligible,True,Genuine extreme delay with excess over 25 minutes; keep the row and report it separately from normal ETA error.
+RS-0075,75,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0081,81,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0083,83,conflicting_revised_eta_message,kept_in_clean_eligible,True,Revised ETA message contains more than one ETA value; it is post-pickup and excluded from ETA math. Trip is kept for customer-trust reporting.
+RS-0089,89,missing_order_timestamp,kept_in_clean_eligible,True,"Order timestamp is blank, but pickup, first ETA, and actual arrival are present; pickup-to-delivery ETA error can be evaluated."
+RS-0093,93,non_completed_cancelled,kept_in_clean_ineligible,False,Normal cancelled status with blank actual arrival; exclude from ETA error math.
+RS-0098,98,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0101,101,impossible_duration,kept_in_clean_ineligible,False,Actual arrival is earlier than pickup; invalid duration. Exclude from ETA error math.
+RS-0104,104,extreme_outlier,kept_in_clean_eligible,True,Genuine extreme delay with excess over 25 minutes; keep the row and report it separately from normal ETA error.
+RS-0110,110,non_completed_unfinished,kept_in_clean_ineligible,False,Normal unfinished status with blank actual arrival; exclude from ETA error math.
+RS-0112,112,conflicting_revised_eta_message,kept_in_clean_eligible,True,Revised ETA message contains more than one ETA value; it is post-pickup and excluded from ETA math. Trip is kept for customer-trust reporting.

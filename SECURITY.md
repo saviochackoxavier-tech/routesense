@@ -1,0 +1,5 @@
+- **Synthetic data only:** every record uses `data_origin = "synthetic_simulated"`; do not add real names, phone numbers, or addresses.
+- **Raw file lock:** never edit or regenerate `data/raw/deliveries_raw.csv`; `src/run_all.py` verifies its SHA-256 before and after each run and aborts on mismatch.
+- **No secrets in the repo:** keep `.env` files, API keys, and credentials out of version control; `.gitignore` excludes them.
+- **Review before sharing:** check every report and chart for accidental personal data before sending files outside the review team.
+- **Report concerns early:** tell the project owner about any security or data-handling issue before running or sharing affected files.

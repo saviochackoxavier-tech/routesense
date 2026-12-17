@@ -1,0 +1,5 @@
+- **Synthetic records:** all `120` raw rows in `data/raw/deliveries_raw.csv` are simulated, not real customer orders, riders, or parcels.
+- **Zero real PII:** the dataset contains no customer names, phone numbers, street addresses, or payment details.
+- **Local-only processing:** every script runs on local CSV files and writes only to `data/processed/` and `outputs/`.
+- **No tracking or external transfer:** the pipeline sends no data to any server, analytics service, or third party.
+- **Same rule in L1:** collect real delivery timestamps only with customer consent, minimize personal fields, and store them securely.

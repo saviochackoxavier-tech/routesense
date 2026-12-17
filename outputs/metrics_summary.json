@@ -1,0 +1,316 @@
+{
+  "n_eligible": 95,
+  "mean_error_bias": 5.62,
+  "median_error": 3.0,
+  "mae": 6.04,
+  "median_absolute_error": 3.0,
+  "count_within_5min": 67,
+  "pct_within_5min": 70.53,
+  "count_late_gt_5min": 28,
+  "pct_late_gt_5min": 29.47,
+  "count_early_lt_minus_5min": 0,
+  "pct_early_lt_minus_5min": 0.0,
+  "outlier_count": 4,
+  "segment_breakdowns": {
+    "area": {
+      "Edappally": {
+        "n": 54,
+        "mean_error_bias": 6.26,
+        "median_error": 4.0,
+        "mae": 6.41,
+        "pct_within_5min": 61.11,
+        "small_sample_warning": false
+      },
+      "Kakkanad": {
+        "n": 41,
+        "mean_error_bias": 4.78,
+        "median_error": 3.0,
+        "mae": 5.56,
+        "pct_within_5min": 82.93,
+        "small_sample_warning": false
+      }
+    },
+    "delivery_method": {
+      "scooter": {
+        "n": 65,
+        "mean_error_bias": 5.28,
+        "median_error": 3.0,
+        "mae": 5.77,
+        "pct_within_5min": 78.46,
+        "small_sample_warning": false
+      },
+      "bicycle": {
+        "n": 30,
+        "mean_error_bias": 6.37,
+        "median_error": 5.0,
+        "mae": 6.63,
+        "pct_within_5min": 53.33,
+        "small_sample_warning": false
+      }
+    },
+    "time_bucket": {
+      "off_peak": {
+        "n": 54,
+        "mean_error_bias": 3.72,
+        "median_error": 3.0,
+        "mae": 4.2,
+        "pct_within_5min": 77.78,
+        "small_sample_warning": false
+      },
+      "peak": {
+        "n": 41,
+        "mean_error_bias": 8.12,
+        "median_error": 4.0,
+        "mae": 8.46,
+        "pct_within_5min": 60.98,
+        "small_sample_warning": false
+      }
+    },
+    "weather_condition": {
+      "clear": {
+        "n": 69,
+        "mean_error_bias": 3.46,
+        "median_error": 3.0,
+        "mae": 4.04,
+        "pct_within_5min": 73.91,
+        "small_sample_warning": false
+      },
+      "rain": {
+        "n": 26,
+        "mean_error_bias": 11.35,
+        "median_error": 5.0,
+        "mae": 11.35,
+        "pct_within_5min": 61.54,
+        "small_sample_warning": false
+      }
+    }
+  },
+  "stress_test": {
+    "test_1_outliers": {
+      "with_outliers": {
+        "n": 95,
+        "mean_error_bias": 5.62,
+        "median_error": 3.0,
+        "mae": 6.04,
+        "median_absolute_error": 3.0,
+        "count_within_5min": 67,
+        "pct_within_5min": 70.53,
+        "count_late_gt_5min": 28,
+        "pct_late_gt_5min": 29.47,
+        "count_early_lt_minus_5min": 0,
+        "pct_early_lt_minus_5min": 0.0
+      },
+      "without_outliers": {
+        "n": 91,
+        "mean_error_bias": 3.85,
+        "median_error": 3.0,
+        "mae": 4.29,
+        "median_absolute_error": 3.0,
+        "count_within_5min": 67,
+        "pct_within_5min": 73.63,
+        "count_late_gt_5min": 24,
+        "pct_late_gt_5min": 26.37,
+        "count_early_lt_minus_5min": 0,
+        "pct_early_lt_minus_5min": 0.0
+      },
+      "eta_systematically_optimistic_survives": true,
+      "verdict": "Yes"
+    },
+    "test_2_mean_vs_median_outlier_effect": {
+      "outlier_count": 4,
+      "outlier_trips": [
+        {
+          "trip_id": "RS-0014",
+          "area": "Edappally",
+          "delivery_method": "scooter",
+          "time_bucket": "peak",
+          "weather_condition": "rain",
+          "first_eta_minutes": 34,
+          "actual_duration_minutes": 83,
+          "eta_error_minutes": 49
+        },
+        {
+          "trip_id": "RS-0041",
+          "area": "Kakkanad",
+          "delivery_method": "scooter",
+          "time_bucket": "peak",
+          "weather_condition": "rain",
+          "first_eta_minutes": 17,
+          "actual_duration_minutes": 72,
+          "eta_error_minutes": 55
+        },
+        {
+          "trip_id": "RS-0072",
+          "area": "Edappally",
+          "delivery_method": "scooter",
+          "time_bucket": "peak",
+          "weather_condition": "rain",
+          "first_eta_minutes": 32,
+          "actual_duration_minutes": 69,
+          "eta_error_minutes": 37
+        },
+        {
+          "trip_id": "RS-0104",
+          "area": "Kakkanad",
+          "delivery_method": "bicycle",
+          "time_bucket": "peak",
+          "weather_condition": "rain",
+          "first_eta_minutes": 26,
+          "actual_duration_minutes": 69,
+          "eta_error_minutes": 43
+        }
+      ],
+      "mean_minus_median_gap_with_outliers": 2.62,
+      "mean_minus_median_gap_without_outliers": 0.85,
+      "gap_increase_from_outliers": 1.77
+    },
+    "test_3_subgroups": {
+      "comparisons": {
+        "weather_condition": {
+          "rain": {
+            "n": 26,
+            "mean_error_bias": 11.35,
+            "mae": 11.35,
+            "pct_within_5min": 61.54
+          },
+          "clear": {
+            "n": 69,
+            "mean_error_bias": 3.46,
+            "mae": 4.04,
+            "pct_within_5min": 73.91
+          }
+        },
+        "time_bucket": {
+          "peak": {
+            "n": 41,
+            "mean_error_bias": 8.12,
+            "mae": 8.46,
+            "pct_within_5min": 60.98
+          },
+          "off_peak": {
+            "n": 54,
+            "mean_error_bias": 3.72,
+            "mae": 4.2,
+            "pct_within_5min": 77.78
+          }
+        },
+        "delivery_method": {
+          "bicycle": {
+            "n": 30,
+            "mean_error_bias": 6.37,
+            "mae": 6.63,
+            "pct_within_5min": 53.33
+          },
+          "scooter": {
+            "n": 65,
+            "mean_error_bias": 5.28,
+            "mae": 5.77,
+            "pct_within_5min": 78.46
+          }
+        },
+        "area": {
+          "Edappally": {
+            "n": 54,
+            "mean_error_bias": 6.26,
+            "mae": 6.41,
+            "pct_within_5min": 61.11
+          },
+          "Kakkanad": {
+            "n": 41,
+            "mean_error_bias": 4.78,
+            "mae": 5.56,
+            "pct_within_5min": 82.93
+          }
+        }
+      },
+      "rain_check": {
+        "n": 26,
+        "mean_error_bias": 11.35,
+        "mae": 11.35,
+        "bias_equals_mae": true,
+        "count_early_lt_0": 0,
+        "min_eta_error_minutes": 0.0,
+        "min_error_trip_ids": [
+          "RS-0078"
+        ]
+      },
+      "outlier_concentration": {
+        "outlier_total": 4,
+        "area": {
+          "Edappally": 2,
+          "Kakkanad": 2
+        },
+        "delivery_method": {
+          "scooter": 3,
+          "bicycle": 1
+        },
+        "time_bucket": {
+          "off_peak": 0,
+          "peak": 4
+        },
+        "weather_condition": {
+          "clear": 0,
+          "rain": 4
+        }
+      }
+    },
+    "test_4_buffer": {
+      "baseline": {
+        "n": 95,
+        "mean_error_bias": 5.62,
+        "median_error": 3.0,
+        "mae": 6.04,
+        "median_absolute_error": 3.0,
+        "count_within_5min": 67,
+        "pct_within_5min": 70.53,
+        "count_late_gt_5min": 28,
+        "pct_late_gt_5min": 29.47,
+        "count_early_lt_minus_5min": 0,
+        "pct_early_lt_minus_5min": 0.0
+      },
+      "universal_plus_3": {
+        "n": 95,
+        "mean_error_bias": 2.62,
+        "median_error": 0.0,
+        "mae": 4.71,
+        "median_absolute_error": 2.0,
+        "count_within_5min": 76,
+        "pct_within_5min": 80.0,
+        "count_late_gt_5min": 16,
+        "pct_late_gt_5min": 16.84,
+        "count_early_lt_minus_5min": 3,
+        "pct_early_lt_minus_5min": 3.16
+      },
+      "universal_plus_5": {
+        "n": 95,
+        "mean_error_bias": 0.62,
+        "median_error": -2.0,
+        "mae": 4.96,
+        "median_absolute_error": 3.0,
+        "count_within_5min": 74,
+        "pct_within_5min": 77.89,
+        "count_late_gt_5min": 12,
+        "pct_late_gt_5min": 12.63,
+        "count_early_lt_minus_5min": 9,
+        "pct_early_lt_minus_5min": 9.47
+      },
+      "targeted_plus_3": {
+        "n": 95,
+        "mean_error_bias": 3.57,
+        "median_error": 2.0,
+        "mae": 5.15,
+        "median_absolute_error": 3.0,
+        "count_within_5min": 73,
+        "pct_within_5min": 76.84,
+        "count_late_gt_5min": 20,
+        "pct_late_gt_5min": 21.05,
+        "count_early_lt_minus_5min": 2,
+        "pct_early_lt_minus_5min": 2.11
+      },
+      "best_option": "universal_plus_3",
+      "best_option_label": "Universal +3 min",
+      "best_option_basis": "Highest pct_within_5min, then lowest mae",
+      "simulation_caveat": "This buffer test is evaluated on simulated L0 data—it is not proven on real customer deliveries."
+    }
+  }
+}
