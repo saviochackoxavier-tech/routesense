@@ -11,6 +11,11 @@ RouteSense L0 checks one question from Asha, a delivery dispatcher in Kochi:
 
 **Synthetic data notice:** Every row has `data_origin = "synthetic_simulated"`. L0 tests Asha's pickup ETA formula against documented simulation assumptions. It does not use real customer orders.
 
+## Submission Links
+
+- **Live repository:** https://github.com/saviochackoxavier-tech/routesense
+- **Demo link:** Not applicable at L0. There is no deployed app yet. The L1 live demo link goes here.
+
 ## Quick Start
 
 Install the three libraries in `requirements.txt` (Python 3 standard library plus `pandas`, `numpy`, `matplotlib`), then run from the project root:
@@ -20,6 +25,12 @@ python src/run_all.py
 ```
 
 `src/run_all.py` protects the raw file: if `data/raw/deliveries_raw.csv` exists, it is **never regenerated**; its SHA-256 must equal `8040b6651230a61bbe97266ff2b45eef0e10f89218641e0d5cdf82d9284721c7` or the run aborts. It then runs `02_audit_records.py`, `03_clean_dataset.py`, and `04_analyze_eta.py` in order, and checks the hash again at the end.
+
+## Prompts and Scripts Used
+
+- **Task brief:** the RouteSense L0 brief (Tasks 01–07) guides every step. The task documents in `docs/` answer each task in order.
+- **Pipeline scripts:** `src/01_generate_dataset.py` (raw data, runs only if the raw file is missing), `src/02_audit_records.py` (anomaly audit), `src/03_clean_dataset.py` (cleaning and flags), `src/04_analyze_eta.py` (metrics, stress tests, figures), and `src/run_all.py` (safe end-to-end runner).
+- **No AI prompt is part of the pipeline.** All metrics are computed by the scripts above from the raw CSV, and `outputs/metrics_summary.json` is their single source of truth.
 
 ## Key Findings
 
@@ -108,15 +119,15 @@ routesense-l0/
 
 ## Deliverables by Task
 
-| Task | Deliverable | Status |
-|---|---|---|
-| 01 | Raw dataset, field notes, data dictionary | Complete |
-| 02 | Parcel journey trace (`RS-0007`, `RS-0012`, `RS-0004`) | Complete |
-| 03 | Anomaly audit report | Complete |
-| 04 | Clean dataset, cleaning log, reconciliation | Complete |
-| 05 | Accuracy report, metrics JSON, charts 01–04 | Complete |
-| 06 | Stress test report, buffer chart 05 | Complete |
-| 07 | Recommendations, technical document, video script, Q&A, packaging | Complete |
+| Task | Deliverable | Document | Status |
+|---|---|---|---|
+| 01 | Raw dataset, field notes, data dictionary | [Raw CSV](data/raw/deliveries_raw.csv), [field notes](data/raw/field_notes_raw.md), [data dictionary](docs/DATA_DICTIONARY.md) | Complete |
+| 02 | Parcel journey trace (`RS-0007`, `RS-0012`, `RS-0004`) | [Task 02](docs/TASK_02_PARCEL_JOURNEY.md) | Complete |
+| 03 | Anomaly audit report | [Task 03](docs/TASK_03_ANOMALY_AUDIT.md) | Complete |
+| 04 | Clean dataset, cleaning log, reconciliation | [Task 04](docs/TASK_04_CLEANING_DECISIONS.md), [clean CSV](data/processed/deliveries_clean.csv), [cleaning log](data/processed/cleaning_log.csv) | Complete |
+| 05 | Accuracy report, metrics JSON, charts 01–04 | [Task 05](docs/TASK_05_ACCURACY_REPORT.md), [metrics JSON](outputs/metrics_summary.json) | Complete |
+| 06 | Stress test report, buffer chart 05 | [Task 06](docs/TASK_06_STRESS_TEST.md) | Complete |
+| 07 | Recommendations, technical document, video script, Q&A, packaging | [Task 07](docs/TASK_07_RECOMMENDATION.md), [technical document](docs/TECHNICAL_DOCUMENT.md), [video script](docs/VIDEO_WALKTHROUGH_SCRIPT.md), [Q&A](docs/INTERVIEW_QA.md) | Complete |
 
 ## L0 Submission Status
 
